@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+    
+    stages{
+        stage('Checkout Code'){
+            steps{
+                echo 'Start the cloning the Repo '
+                git branch: 'main', url: 'https://github.com/NapaAravind/personsmanagementApplication.git'
+                echo 'Repo Cloned successfully'
+                
+            }
+        }
+        
+        stage('Building The Application'){
+            steps{
+                echo 'Start the Building the Application '
+                sh 'mvn clean install'
+                echo 'Successfully Build the Application'
+                
+            }
+        }
+    }
+}
